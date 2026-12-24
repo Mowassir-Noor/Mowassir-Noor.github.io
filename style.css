@@ -1,0 +1,86 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f4f6f3;
+  --text: #17231f;
+  --muted: #52615b;
+  --line: #cbd4ce;
+  --link: #0b6350;
+  --code-bg: #12302a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1715;
+    --text: #e4ebe7;
+    --muted: #9dada6;
+    --line: #2b3a35;
+    --link: #7fd3b9;
+    --code-bg: #172b26;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 4rem 1.25rem 3rem;
+  background: var(--bg);
+  color: var(--text);
+  font: 1.0625rem/1.6 system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+a { color: var(--link); text-underline-offset: 0.2em; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+
+h1 { font-size: clamp(2.25rem, 8vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; }
+h2 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+h3 { font-size: 1.125rem; }
+
+.intro { max-width: 36rem; margin-top: 1rem; font-size: 1.1875rem; }
+
+nav { display: flex; gap: 1.5rem; margin-top: 1rem; }
+
+.code { margin: 3rem 0; }
+
+pre {
+  overflow-x: auto;
+  padding: 1.5rem 1.5rem 1rem;
+  border-radius: 8px 8px 0 0;
+  background: var(--code-bg);
+  color: #e6efeb;
+  font: 1rem/1.7 ui-monospace, Consolas, Menlo, monospace;
+}
+code { font: inherit; }
+pre b { color: #f2b872; font-weight: 600; }
+pre i { color: #9fdcc7; font-style: normal; }
+
+.output {
+  padding: 0.75rem 1.5rem 1rem;
+  border-top: 1px solid #ffffff26;
+  border-radius: 0 0 8px 8px;
+  background: var(--code-bg);
+  color: #ffffff;
+  font-family: ui-monospace, Consolas, Menlo, monospace;
+}
+
+.caption { margin-top: 0.75rem; color: var(--muted); font-size: 0.9375rem; }
+
+.projects { padding: 0; list-style: none; }
+.projects li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 1.5rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--line);
+}
+.projects p { grid-column: 1; }
+.projects span { grid-column: 2; grid-row: 1; color: var(--muted); }
+
+footer {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
